@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>4형식 변환 퀴즈</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
+        button { margin: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; transition: 0.3s; }
+        .to { background: #3498db; color: white; }
+        .for { background: #e67e22; color: white; }
+        .of { background: #9b59b6; color: white; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>다음 동사는 어떤 전치사를 쓸까요?</h2>
+    <h1 id="verb-display">GIVE</h1>
+    <hr>
+    <button class="to" onclick="checkAnswer('to')">TO</button>
+    <button class="for" onclick="checkAnswer('for')">FOR</button>
+    <button class="of" onclick="checkAnswer('of')">OF</button>
+    <div id="result"></div>
+    <button onclick="nextQuestion()" style="background:#2ecc71; color:white;">다음 문제</button>
+</div>
+
+<script>
+    const quizData = [
+        { verb: 'Give', ans: 'to' }, { verb: 'Buy', ans: 'for' },
+        { verb: 'Ask', ans: 'of' }, { verb: 'Make', ans: 'for' },
+        { verb: 'Send', ans: 'to' }, { verb: 'Cook', ans: 'for' },
+        { verb: 'Show', ans: 'to' }, { verb: 'Get', ans: 'for' }
+    ];
+
+    let currentIdx = 0;
+
+    function nextQuestion() {
+        currentIdx = Math.floor(Math.random() * quizData.length);
+        document.getElementById('verb-display').innerText = quizData[currentIdx].verb.toUpperCase();
+        document.getElementById('result').innerText = '';
+    }
+
+    function checkAnswer(userAns) {
+        const correctAns = quizData[currentIdx].ans;
+        const resultEl = document.getElementById('result');
+        if(userAns === correctAns) {
+            resultEl.innerText = "정답입니다! 🎉";
+            resultEl.style.color = "green";
+        } else {
+            resultEl.innerText = `틀렸어요! 정답은 ${correctAns.toUpperCase()} 입니다.`;
+            resultEl.style.color = "red";
+        }
+    }
+    
+    // 초기 실행
+    nextQuestion();
+</script>
+
+</body>
+</html>
